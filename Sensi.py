@@ -2,7 +2,7 @@ import os, hashlib
 import pandas as pd
 
 #  SETTINGS =================
-INPUT_FILE  = r"XXXXXXXXXXXXXX"
+INPUT_FILE  = r"Fake Data"
 OUT_DIR     = os.path.dirname(os.path.abspath(__file__))
 SECRET_SALT = "CHANGE_THIS_SECRET"      # keep it OUTSIDE the data, never share it
 
@@ -83,7 +83,7 @@ save(df[df["dsar_type"] == "RESTRICTION"],           "4_dsar_restriction.csv")
 save(erasure_stub,                                   "5_dsar_erasure_audit_stub.csv")
 save(df[~df["consent_given"]],                       "6_no_consent.csv")
 
-print("\n=== AUDIT SUMMARY ===")
+print("\n AUDIT SUMMARY ")
 print(df["dsar_type"].value_counts().to_string())
 print("\nConsent:", df["consent_given"].value_counts().to_dict())
 print("\n", df["gdpr_action"].value_counts().to_string())
